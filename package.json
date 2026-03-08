@@ -1,0 +1,60 @@
+{
+  "name": "aiv",
+  "version": "1.0.0",
+  "description": "See what your AI just built. Universal live preview for any AI coding agent.",
+  "bin": {
+    "aiv": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/",
+    "overlay-dist/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "ai",
+    "preview",
+    "cli",
+    "developer-tools",
+    "claude-code",
+    "cursor",
+    "copilot",
+    "vite",
+    "nextjs",
+    "live-reload"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "esbuild src/cli.ts --bundle --platform=node --target=node18 --outfile=dist/cli.js --format=cjs --external:chokidar --external:ws && esbuild src/index.ts --bundle --platform=node --target=node18 --outfile=dist/index.js --format=cjs --external:chokidar --external:ws && node scripts/build-overlay.js",
+    "dev": "esbuild src/cli.ts --bundle --platform=node --target=node18 --outfile=dist/cli.js --format=cjs --external:chokidar --external:ws --watch",
+    "test": "vitest run",
+    "test:unit": "vitest run test/unit",
+    "test:integration": "vitest run test/integration",
+    "test:e2e": "playwright test test/e2e",
+    "test:watch": "vitest watch",
+    "lint": "eslint src/ test/",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm run test"
+  },
+  "dependencies": {
+    "chokidar": "^3.6.0",
+    "mri": "^1.2.0",
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/ws": "^8.5.10",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Titancoder24/cliplay.git"
+  }
+}
